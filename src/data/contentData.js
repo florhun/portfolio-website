@@ -1,5 +1,6 @@
 // To add a game, copy one block and change it. Its icon, window and share page are created from here.
 // Pictures live in public/media/<slug>/.
+// imageRatio: width divided by height of the screenshots, so their place is ready before they load.
 // slug: the address, /games/<slug>. oldId: keeps old /projects/<id> links working (not needed for new games).
 export const contentData = [
   {
@@ -24,6 +25,7 @@ export const contentData = [
     color: "#d8361f",
     icon: "/media/mega-harvester/icon.webp",
     images: ["/media/mega-harvester/1.webp", "/media/mega-harvester/2.webp", "/media/mega-harvester/3.webp"],
+    imageRatio: 0.461,
     video: "GL7e0V1g6TA",
     videoCover: "/media/mega-harvester/video.webp",
     links: [
@@ -62,6 +64,7 @@ export const contentData = [
     color: "#1a7fd6",
     icon: "/media/beads-out/icon.webp",
     images: ["/media/beads-out/1.webp", "/media/beads-out/2.webp", "/media/beads-out/3.webp"],
+    imageRatio: 0.561,
     links: [
       {
         label: "Google Play",
@@ -94,6 +97,7 @@ export const contentData = [
     color: "#0d8f86",
     icon: "/media/carpet-cleaning/icon.webp",
     images: ["/media/carpet-cleaning/1.webp", "/media/carpet-cleaning/2.webp", "/media/carpet-cleaning/3.webp"],
+    imageRatio: 0.561,
     video: "Vcq6cl-B674",
     videoCover: "/media/carpet-cleaning/video.webp",
     links: [
@@ -132,6 +136,7 @@ export const contentData = [
     color: "#3f8f2b",
     icon: "/media/scrape-garden/icon.webp",
     images: ["/media/scrape-garden/1.webp", "/media/scrape-garden/2.webp", "/media/scrape-garden/3.webp"],
+    imageRatio: 0.561,
     links: [],
     note: "No longer listed on the store",
     text: [
@@ -160,6 +165,7 @@ export const contentData = [
     color: "#3a62c9",
     icon: "/media/hexadial/icon.webp",
     images: ["/media/hexadial/1.webp", "/media/hexadial/2.webp", "/media/hexadial/3.webp"],
+    imageRatio: 0.458,
     links: [],
     note: "No longer listed on the store",
     text: [
@@ -188,6 +194,7 @@ export const contentData = [
     color: "#e2588b",
     icon: "/media/delicious-eating-simulator/icon.webp",
     images: ["/media/delicious-eating-simulator/1.webp", "/media/delicious-eating-simulator/2.webp", "/media/delicious-eating-simulator/3.webp"],
+    imageRatio: 0.561,
     video: "k1_qqGzOt9Q",
     videoCover: "/media/delicious-eating-simulator/video.webp",
     links: [
@@ -221,6 +228,7 @@ export const contentData = [
     color: "#1c9aa8",
     icon: "/media/plantoid/icon.webp",
     images: ["/media/plantoid/1.webp", "/media/plantoid/2.webp", "/media/plantoid/3.webp"],
+    imageRatio: 1.777,
     video: "f1OffPkhnyA",
     videoCover: "/media/plantoid/video.webp",
     links: [
@@ -261,6 +269,7 @@ export const contentData = [
     color: "#2b2b3d",
     icon: "/media/nkimmm/icon.webp",
     images: ["/media/nkimmm/1.webp", "/media/nkimmm/2.webp", "/media/nkimmm/3.webp"],
+    imageRatio: 1.777,
     video: "5q60fkn8BqI",
     videoCover: "/media/nkimmm/video.webp",
     links: [
@@ -293,6 +302,7 @@ export const contentData = [
     color: "#a3541a",
     icon: "/media/will/icon.webp",
     images: ["/media/will/1.webp", "/media/will/2.webp", "/media/will/3.webp"],
+    imageRatio: 1.777,
     links: [
       {
         label: "itch.io",

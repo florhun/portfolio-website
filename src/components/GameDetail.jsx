@@ -25,7 +25,7 @@ export default function GameDetail({ game }) {
           {game.note && <span>{game.note}</span>}
         </div>
       )}
-      {game.images?.length > 0 && <Gallery images={game.images} title={game.title} />}
+      {game.images?.length > 0 && <Gallery images={game.images} title={game.title} ratio={game.imageRatio} />}
       {game.video && (
         <div className="video">
           {play ? <iframe src={`https://www.youtube-nocookie.com/embed/${game.video}?autoplay=1`} title={`${game.title} video`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />

@@ -2,8 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 
 const Arrow = ({ back }) => <svg viewBox="0 0 16 16" aria-hidden="true"><path d={back ? 'M10.5 2.5L5 8l5.5 5.5' : 'M5.5 2.5L11 8l-5.5 5.5'} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>;
 
+// Keeps its place while the picture loads, then fades in together with its frame.
+function Shot({ src, ratio }) {
+  const [ready, setReady] = useState(false);
+  return <img ref={(el) => { if (el?.complete && el.naturalWidth) setReady(true); }} className={ready ? 'ready' : ''} style={{ aspectRatio: ratio }} src={src} alt="" draggable="false" onLoad={() => setReady(true)} />;
+}
+
 // Slides on its own in an endless loop. It waits while the visitor points at it, touches it or uses the arrows.
-export default function Gallery({ images, title }) {
+export default function Gallery({ images, title, ratio = 9 / 16 }) {
   const strip = useRef(null);
   const dialog = useRef(null);
   const wait = useRef(0);
@@ -55,7 +61,7 @@ export default function Gallery({ images, title }) {
       >
         {[...images, ...images, ...images].map((src, i) => (
           <button key={i} tabIndex={i < images.length ? 0 : -1} aria-hidden={i >= images.length} aria-label={`Enlarge screenshot ${(i % images.length) + 1}`} onClick={() => setBig(i % images.length)}>
-            <img src={src} alt="" draggable="false" />
+            <Shot src={src} ratio={ratio} />
           </button>
         ))}
       </div>
