@@ -25,10 +25,13 @@ function House({ h: [x, w, tall, roof, light] }) {
   );
 }
 
-// LED strip in pride colours: the cable is drawn once per colour and the dashes run along it
-const PRIDE = ['#ff2e3f', '#ff9417', '#ffe81f', '#1fdc62', '#3f86ff', '#c04dff'];
-const CABLE = 'M830 492L916 388q102 176 204 0l80 96';
-const HANGERS = Array.from({ length: 13 }, (_, i) => { const u = (i + 1) / 14; return [916 + 204 * u, 388 + 352 * u * (1 - u)]; });
+// The bridge's vertical cables, left to right. They carry the pride lights and get shorter towards both ends.
+const GAP = 204 / 14;
+const HANGERS = [
+  ...[5, 4, 3, 2].map((n) => [916 - n * GAP, 388 + (n * GAP * 104) / 86]),
+  ...Array.from({ length: 13 }, (_, i) => { const u = (i + 1) / 14; return [916 + 204 * u, 388 + 352 * u * (1 - u)]; }),
+  ...[2, 3, 4, 5].map((n) => [1120 + n * GAP, 388 + (n * GAP * 104) / 80]),
+];
 
 const Bird = ({ x = 0, y = 0, s = 1, delay = 0, flip }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
@@ -74,13 +77,14 @@ function Wallpaper({ moveTo }) {
 
       <path className="hill" d="M0 470q90-52 210-34t230-22 250 8 220-30 290 20v148H0z" />
       {/* Bosphorus Bridge */}
-      <path className="far" d="M850 505q70-34 150-28t200-22v95H850zM902 545V384h9v161zM921 545V384h9v161zM902 392h28v8h-28zM902 440h28v7h-28zM1106 545V384h9v161zM1125 545V384h9v161zM1106 392h28v8h-28zM1106 440h28v7h-28zM830 496h370v8H830z" />
+      <path className="far" d="M850 505q70-34 150-28t200-22v95H850z" />
+      <g transform="translate(108) scale(.87 1)">
+      <path className="far" d="M902 545V384h9v161zM921 545V384h9v161zM902 392h28v8h-28zM902 440h28v7h-28zM1106 545V384h9v161zM1125 545V384h9v161zM1106 392h28v8h-28zM1106 440h28v7h-28zM830 496h370v8H830z" />
       <path className="cable" d="M830 492L916 388q102 176 204 0l80 96" />
       <path className="cable thin" d={HANGERS.map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}V496`).join('')} />
       <g className="strip-light">
-        <path className="halo" d={CABLE} />
-        {PRIDE.map((c, i) => <path key={c} className="run" d={CABLE} pathLength="600" stroke={c} style={{ '--from': -25 * i }} />)}
         {HANGERS.map(([x, y], i) => <path key={x} className="drop" d={`M${x.toFixed(1)} ${(y + 3).toFixed(1)}V496`} style={{ animationDelay: `${i * -0.2}s` }} />)}
+      </g>
       </g>
       {/* Mosque on the hill */}
       <path className="far" d="M432 545v-88h20q6-56 70-66 64 10 70 66h20v88zM519 393v-22h6v22zM446 462q2-26 24-28 22 2 24 28zM550 462q2-26 24-28 22 2 24 28zM396 545V350l8-34 8 34v195zM632 545V350l8-34 8 34v195zM393 372h22v6h-22zM393 420h22v6h-22zM629 372h22v6h-22zM629 420h22v6h-22z" />
