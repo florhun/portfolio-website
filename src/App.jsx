@@ -75,7 +75,7 @@ export default function App() {
     };
     const key = (e) => {
       const id = latest.current.at(-1)?.id;
-      if (e.key === 'Escape' && id) close(id);
+      if (e.key === 'Escape' && id && !document.querySelector('dialog[open]')) close(id);
     };
     window.addEventListener('popstate', back);
     window.addEventListener('keydown', key);

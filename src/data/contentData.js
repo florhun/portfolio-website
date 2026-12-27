@@ -1,4 +1,5 @@
 // To add a game, copy one block and change it. Its icon, window and share page are created from here.
+// Pictures live in public/media/<slug>/.
 // slug: the address, /games/<slug>. oldId: keeps old /projects/<id> links working (not needed for new games).
 export const contentData = [
   {
@@ -21,14 +22,10 @@ export const contentData = [
       "Unity"
     ],
     color: "#d8361f",
-    icon: "https://play-lh.googleusercontent.com/ZyXfp-p-CrAPWrBSgCyKAIuwphlcYbEBhpVp1gjFtr-WCePHkZ_J5dRiq8_KbA2WAg1MzXTV8gxcYSuDQFZwY3I=w240-h480-rw",
-    cover: "https://i.imgur.com/IaTVD5H.jpeg",
-    images: [
-      "https://i.imgur.com/PMhkgHd.png",
-      "https://i.imgur.com/wb1lPQf.png",
-      "https://i.imgur.com/Hvtp3rV.png"
-    ],
+    icon: "/media/mega-harvester/icon.webp",
+    images: ["/media/mega-harvester/1.webp", "/media/mega-harvester/2.webp", "/media/mega-harvester/3.webp"],
     video: "GL7e0V1g6TA",
+    videoCover: "/media/mega-harvester/video.webp",
     links: [
       {
         label: "Google Play",
@@ -63,13 +60,8 @@ export const contentData = [
       "Game Publishing"
     ],
     color: "#1a7fd6",
-    icon: "https://play-lh.googleusercontent.com/pcsb/AEecphYPHitkwMBFLmMp-b7ka8CHYVkXOFdurCFoLMymCw1mPQB-O11MYlLfCywMwC6SGsmgmb2l8i7f5oGm5_969nLSUHLxGkk=w240-h480-rw",
-    cover: "https://play-lh.googleusercontent.com/pcsb/AEecphYPHitkwMBFLmMp-b7ka8CHYVkXOFdurCFoLMymCw1mPQB-O11MYlLfCywMwC6SGsmgmb2l8i7f5oGm5_969nLSUHLxGkk=w600-h600-rw",
-    images: [
-      "https://play-lh.googleusercontent.com/pcsb/AEecphYBcpxsddZHbMvisrPoZoPyh3be5f9t45Oij-VDldx5K4q76UYZo4SGUgR6rc9MVUD136setGJ6wq4S6yFU_WHUhLl5d16a=w1200-h1200-rw",
-      "https://play-lh.googleusercontent.com/pcsb/AEecphZBMMV8rIfMakt12Wc8WOqfgj6jxnHuUdBdp0l8qhZsAn_ZNE0eGTbjAAeDY_wWgUB1hcbVMS8h940EpgMh31fAFsqN5YvV=w1200-h1200-rw",
-      "https://play-lh.googleusercontent.com/pcsb/AEecphZl3jpXM0c-Lu-8dghQqL4gIlG3U4rd6R2tY4hOldrrM8AOxdLB3nQRHuHm1XkKC00Xg9GRwnpYWu7BqWH7LQ2uImpFRdc=w1200-h1200-rw"
-    ],
+    icon: "/media/beads-out/icon.webp",
+    images: ["/media/beads-out/1.webp", "/media/beads-out/2.webp", "/media/beads-out/3.webp"],
     links: [
       {
         label: "Google Play",
@@ -100,14 +92,10 @@ export const contentData = [
       "Unity"
     ],
     color: "#0d8f86",
-    icon: "https://play-lh.googleusercontent.com/P-3uugj_PzHCHEUTzgGk1pvFpTbxWPv4qiU8bl0aAmyMViSclNp1RQnMCfMvXzxEWegWvRNbUQoohmf0zVHQyA=w240-h480-rw",
-    cover: "https://i.imgur.com/mRExpu2.jpeg",
-    images: [
-      "https://play-lh.googleusercontent.com/urgephB5E86LpfDan1tV8jdIxcIOyt3k90ldBZ37nXBOpGzOrbZhsufMPinlS_nhjw=w1200-h1200",
-      "https://play-lh.googleusercontent.com/jL23m9KEsHATwQr2SulTuAdu2hmOmyHGmOyCe01l-TxY7CJ7PwvddHkH7vLPnDvZSY8=w1200-h1200",
-      "https://play-lh.googleusercontent.com/mfc8FfgFkJj0FyqUuF-wmnwAGf3uuNAwelH3q3w4fRVhfw7GJfXQZuJTaDwtlnske9to=w1200-h1200"
-    ],
+    icon: "/media/carpet-cleaning/icon.webp",
+    images: ["/media/carpet-cleaning/1.webp", "/media/carpet-cleaning/2.webp", "/media/carpet-cleaning/3.webp"],
     video: "Vcq6cl-B674",
+    videoCover: "/media/carpet-cleaning/video.webp",
     links: [
       {
         label: "Google Play",
@@ -142,12 +130,8 @@ export const contentData = [
       "Unity"
     ],
     color: "#3f8f2b",
-    cover: "https://i.imgur.com/Y5ryYYf.jpeg",
-    images: [
-      "https://play-lh.googleusercontent.com/N1_XZAF35oPH1bqv_kguczqpd0WBIUDiz-sd4iHQG_cxsl80UBzcA40-yAT2wP0oJQ=w1200-h1200",
-      "https://play-lh.googleusercontent.com/hjM9sSgTkl4gGFJaYeQL3aYnkvmuvXCOSd2E2IUlG2Au7GSB3OO5LnU4R2bidRvZpA=w1200-h1200",
-      "https://play-lh.googleusercontent.com/LCHfn2OMgwzGIAZMynNDIPhIYeNv8p4y5PRpiz0Cx3wDSd4CB20JN8W8nJV-V7faOA=w1200-h1200"
-    ],
+    icon: "/media/scrape-garden/icon.webp",
+    images: ["/media/scrape-garden/1.webp", "/media/scrape-garden/2.webp", "/media/scrape-garden/3.webp"],
     links: [],
     note: "No longer listed on the store",
     text: [
@@ -174,12 +158,8 @@ export const contentData = [
       "Unity"
     ],
     color: "#3a62c9",
-    cover: "https://i.imgur.com/mKueI4F.png",
-    images: [
-      "https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/70/eb/27/70eb27e7-0509-3567-92d6-27c6e6c5dfa8/Level_14_1080p_02.01.2025_14-30-22.png/0x0ss.png",
-      "https://is2-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c1/0a/c5/c10ac596-8ac5-b52d-1867-8dc54a51790a/Level_10_1080p_02.01.2025_14-32-45.png/0x0ss.png",
-      "https://is2-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fa/23/af/fa23af29-b81d-9d45-f2e1-5d9dded0ca03/Level_11_1080p_02.01.2025_14-33-24.png/0x0ss.png"
-    ],
+    icon: "/media/hexadial/icon.webp",
+    images: ["/media/hexadial/1.webp", "/media/hexadial/2.webp", "/media/hexadial/3.webp"],
     links: [],
     note: "No longer listed on the store",
     text: [
@@ -206,14 +186,10 @@ export const contentData = [
       "Unity"
     ],
     color: "#e2588b",
-    icon: "https://play-lh.googleusercontent.com/mRvTN8vbrtLvqf-8hwMnv4eZuRAAcEFSrgTq__irWHZERH1nxJzTz1yoS4civPu8cxpC79qODK_h61qA61FMag=w240-h480-rw",
-    cover: "https://i.imgur.com/OqcV2sI.png",
-    images: [
-      "https://play-lh.googleusercontent.com/_L7xoXovgtQBKbXOE1i65GEE9H2m1W4J6zucd8wSyhATDV9K9K5uhVncI2mhi0IZtO0=w1200-h1200",
-      "https://play-lh.googleusercontent.com/boDy-W3ijqbMQVPD4uqJprpF7Zwt1YDZ8rQr273tHZI5LIJpnWu-UcXQkyfOhVvW1K30=w1200-h1200",
-      "https://play-lh.googleusercontent.com/UOTxFglMG39ViYmsdMISoZvI4JIdvcYh-uZ7AM-uxpNKgvIyKxKwe2dWrrCYvmO2OhY=w1200-h1200"
-    ],
+    icon: "/media/delicious-eating-simulator/icon.webp",
+    images: ["/media/delicious-eating-simulator/1.webp", "/media/delicious-eating-simulator/2.webp", "/media/delicious-eating-simulator/3.webp"],
     video: "k1_qqGzOt9Q",
+    videoCover: "/media/delicious-eating-simulator/video.webp",
     links: [
       {
         label: "Google Play",
@@ -243,14 +219,10 @@ export const contentData = [
       "Unity"
     ],
     color: "#1c9aa8",
-    icon: "https://play-lh.googleusercontent.com/UzaSiR3JeTumcy-wzmJ6ABYg6Zix7FQTe3_KbfUX1yng5tiD_O-H-AoT99-5nacMskMZsQ3em30CLDXewuDiFQ=w240-h480-rw",
-    cover: "https://i.imgur.com/hoxY7T9.jpeg",
-    images: [
-      "https://play-lh.googleusercontent.com/W4adb0C14ZhcjnBIlhCGA1qEz4oj0kGHs4Gr2VP_x-9CYjHpKoqNg8o0Zb11CsOxtrCA=w1200-h1200",
-      "https://play-lh.googleusercontent.com/7NtgLjTrY6mksIxTsD5h2a89pZgBvPBsJUYSjh6MCVrz1C2R_2QE82yZOy151N9ApjvI=w1200-h1200",
-      "https://play-lh.googleusercontent.com/CVVzfxzENI79NA9tosVWNpyQmDlux2y6QzzIDdQeks7IyBEuRIBDx1qAvc6fSP16-kM=w1200-h1200"
-    ],
+    icon: "/media/plantoid/icon.webp",
+    images: ["/media/plantoid/1.webp", "/media/plantoid/2.webp", "/media/plantoid/3.webp"],
     video: "f1OffPkhnyA",
+    videoCover: "/media/plantoid/video.webp",
     links: [
       {
         label: "Google Play",
@@ -287,13 +259,10 @@ export const contentData = [
       "Sound"
     ],
     color: "#2b2b3d",
-    cover: "https://i.imgur.com/9d8RC7s.png",
-    images: [
-      "https://img.itch.zone/aW1hZ2UvNjc0OTc5LzM3MTAxOTQucG5n/original/dTL3ok.png",
-      "https://img.itch.zone/aW1hZ2UvNjc0OTc5LzM3MTAxOTMucG5n/original/MGFw93.png",
-      "https://img.itch.zone/aW1hZ2UvNjc0OTc5LzM3MTAxOTUucG5n/original/CXECqA.png"
-    ],
+    icon: "/media/nkimmm/icon.webp",
+    images: ["/media/nkimmm/1.webp", "/media/nkimmm/2.webp", "/media/nkimmm/3.webp"],
     video: "5q60fkn8BqI",
+    videoCover: "/media/nkimmm/video.webp",
     links: [
       {
         label: "itch.io",
@@ -322,12 +291,8 @@ export const contentData = [
       "Sound"
     ],
     color: "#a3541a",
-    cover: "https://i.imgur.com/9esdQSx.jpeg",
-    images: [
-      "https://img.itch.zone/aW1hZ2UvMjM4Mzc5LzExMzUxODYucG5n/original/xlfRHd.png",
-      "https://img.itch.zone/aW1hZ2UvMjM4Mzc5LzExMzUxODgucG5n/original/ujsWKw.png",
-      "https://img.itch.zone/aW1hZ2UvMjM4Mzc5LzExMzUxODcucG5n/original/Ekkoka.png"
-    ],
+    icon: "/media/will/icon.webp",
+    images: ["/media/will/1.webp", "/media/will/2.webp", "/media/will/3.webp"],
     links: [
       {
         label: "itch.io",
@@ -353,9 +318,10 @@ export const contentData = [
       "Arduino"
     ],
     color: "#c2410c",
-    cover: "https://i.imgur.com/wY4npQk.jpeg",
+    icon: "/media/whack-a-mole/icon.webp",
     images: [],
     video: "lufwSotspUE",
+    videoCover: "/media/whack-a-mole/video.webp",
     links: [],
     text: [
       "As part of the VCD 491 Physical Interaction Design II course in Spring ’18, my classmate and I developed a physically interactive toy using C++ and Arduino. We chose to recreate a Whack-a-Mole game, where I handled the programming, and my classmate was responsible for the electronics. The game featured a two-player system where each player sat across from each other on a board, aiming to press the lighted button as quickly as possible. The player who presses more buttons wins, and the game restarts after each round. It was a fun and rewarding project, combining coding with hands-on physical design."

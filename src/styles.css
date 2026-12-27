@@ -67,8 +67,14 @@ a { color: inherit; }
 .video { aspect-ratio: 16/9; border: 3px solid var(--line); border-radius: 10px; overflow: hidden; }
 .video iframe, .video button { width: 100%; height: 100%; border: 0; display: block; padding: 0; position: relative; }
 .video img { width: 100%; height: 100%; object-fit: cover; } .video svg { position: absolute; width: 72px; left: calc(50% - 36px); top: calc(50% - 36px); }
-.shots { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; } .shots:not(:has(img)) { display: none; }
-.shots a { flex: none; } .shots img { height: 270px; max-width: 480px; object-fit: contain; border: 3px solid var(--line); border-radius: 10px; display: block; }
+.gallery { position: relative; }
+.strip { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; border-radius: 10px; } .strip::-webkit-scrollbar { display: none; }
+.strip button { flex: none; padding: 0; border: 3px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--line); cursor: zoom-in; } .strip button:focus-visible { outline-offset: -5px; }
+.strip img { display: block; height: 340px; width: auto; }
+.controls { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.controls button { width: 44px; height: 44px; border: 3px solid var(--line); border-radius: 9px; background: var(--bar); padding: 0; } .controls button:hover { background: #ffd982; } .controls svg { display: block; width: 16px; margin: auto; }
+.lightbox { padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96dvh; overflow: hidden; } .lightbox::backdrop { background: #1b0818d9; }
+.lightbox img { display: block; width: auto; height: min(831px, calc(96dvh - 64px)); max-width: 94vw; object-fit: contain; margin: auto; border-radius: 10px; }
 .game dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 18px; border-top: 3px solid var(--line); padding-top: 14px; }
 .game dt { font-size: 14px; color: #6b4460; } .game dd { font-weight: 600; line-height: 1.35; }
 
@@ -98,6 +104,6 @@ a { color: inherit; }
   .bar { height: 52px; border-radius: 0; touch-action: auto; } .bar h2 { line-height: 49px; font-size: 22px; } .bar .grow { display: none; } .bar .close { width: 56px; border-radius: 0; }
   .tasks { visibility: hidden; } .taskbar .home { display: block; } .taskbar time { display: none; } .menu { width: calc(100vw - 24px); }
   .folder { grid-template-columns: repeat(3, 1fr); } .game-icon { width: 72px; height: 72px; }
-  .game header { flex-wrap: wrap; } .game .big-number { text-align: left; width: 100%; flex: auto; } .shots img { max-width: 80vw; }
+  .game header { flex-wrap: wrap; } .game .big-number { text-align: left; width: 100%; flex: auto; } .strip img { height: 380px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .ferry { transform: translateX(560px); } }

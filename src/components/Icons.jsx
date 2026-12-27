@@ -13,13 +13,13 @@ export const AboutIcon = () => <Tile color="#c9a2f0"><circle cx="23" cy="17" r="
 export const LightIcon = () => <Tile color="#ff6f59"><circle cx="23" cy="23" r="10" fill="#ffe14b" /></Tile>;
 export const TrashIcon = () => <Tile color="#a9c3d6"><path d="M14 17h18l-2 19H16zM11 17h24M19 12h8v5h-8zM20 22v9M26 22v9" /></Tile>;
 
-// Shows the store icon or cover, and the initials if the picture cannot load.
+// Shows the logo, and the initials if a game has no picture yet.
 export function GameIcon({ game }) {
   const [failed, setFailed] = useState(false);
   return (
     <span className="game-icon" style={{ background: game.color }}>
-      {failed ? game.title.split(/[\s-]+/).map((s) => s[0]).join('').slice(0, 2).toUpperCase()
-        : <img src={game.icon ?? game.cover} alt="" referrerPolicy="no-referrer" onError={() => setFailed(true)} />}
+      {failed || !game.icon ? game.title.split(/[\s-]+/).map((s) => s[0]).join('').slice(0, 2).toUpperCase()
+        : <img src={game.icon} alt="" onError={() => setFailed(true)} />}
     </span>
   );
 }
