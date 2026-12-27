@@ -17,8 +17,13 @@ a { color: inherit; }
 .wallpaper * { transition: fill 1.6s, stop-color 1.6s, stroke 1.6s, opacity 1.6s; }
 .sky-a { stop-color: var(--sky-a); } .sky-m { stop-color: var(--sky-m); } .sky-b { stop-color: var(--sky-b); } .sea-a { stop-color: var(--sea-a); } .sea-b { stop-color: var(--sea-b); }
 .hill { fill: var(--hill); } .far { fill: var(--far); } .cable { fill: none; stroke: var(--far); stroke-width: 2.5; } .near { fill: var(--near); } .near2 { fill: var(--near2); } .roof { fill: var(--roof); } .glass { fill: var(--glass); } .shade { fill: #1a0f3a; opacity: .16; }
-.glint { fill: var(--glint); opacity: .6; } .ripple { fill: #fff; opacity: .2; } .lamps { opacity: var(--lamp); } .lamps circle { animation: blink 2.4s ease-in-out infinite; }
-@keyframes blink { 0%, 45%, 100% { opacity: 1; } 72% { opacity: .15; } }
+.glint { fill: var(--glint); opacity: .6; } .ripple { fill: #fff; opacity: .2; } .cable.thin { stroke-width: 1.2; }
+.strip-light { opacity: var(--lamp); } .strip-light path { fill: none; }
+.strip-light .halo { stroke: #fff; stroke-width: 9; opacity: .16; } .night .strip-light .halo { opacity: .12; }
+.strip-light .run { stroke-width: 4; stroke-dasharray: 25.6 124.4; stroke-dashoffset: var(--from); animation: run 1.1s linear infinite; }
+.strip-light .drop { stroke: #ff2e3f; stroke-width: 1.8; animation: hue 1.1s linear infinite; }
+@keyframes run { to { stroke-dashoffset: calc(var(--from) - 150); } }
+@keyframes hue { 0%, 100% { stroke: #ff2e3f; } 17% { stroke: #ff9417; } 33% { stroke: #ffe81f; } 50% { stroke: #1fdc62; } 67% { stroke: #3f86ff; } 83% { stroke: #c04dff; } }
 .sun .disc { fill: #fff0b0; } .sun .glow { fill: #fff0b0; opacity: .28; } .sunset .sun .disc { fill: #ffe0b8; } .sunset .sun .glow { fill: #ffd0c0; opacity: .4; }
 .moon { fill: #fff3cf; } .moon .crater { fill: #e8d7ac; } .stars { fill: #fff; opacity: 0; } .night .stars { opacity: 1; } .dawn .stars { opacity: .15; }
 .cloud { fill: var(--cloud); opacity: .75; animation: drift 160s linear infinite; } .night .cloud { opacity: .45; }
