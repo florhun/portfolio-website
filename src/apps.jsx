@@ -1,11 +1,16 @@
 // Every window on the desktop. Game windows are created from contentData.js.
+import { Suspense, lazy } from 'react';
 import { contentData } from './data/contentData.js';
 import { profile } from './data/profile.js';
-import { AboutIcon, CvIcon, FolderIcon, LightIcon, NotesIcon, TrashIcon, GameIcon } from './components/Icons.jsx';
+import { AboutIcon, CvIcon, FolderIcon, CatIcon, LightIcon, NotesIcon, TrashIcon, GameIcon } from './components/Icons.jsx';
 import Games from './components/Games.jsx';
 import GameDetail from './components/GameDetail.jsx';
 import { About, Cv, Notes, Trash } from './components/Pages.jsx';
 import LitButton from './components/LitButton.jsx';
+
+// The cat and its live connection load only when somebody opens the window.
+const Cat = lazy(() => import('./components/Cat.jsx'));
+const CatWindow = () => <Suspense fallback={<p>Calling the cat…</p>}><Cat /></Suspense>;
 
 const main = [
   { id: 'games', path: '/games', name: 'Games', icon: <FolderIcon />, width: 460, Body: Games },
@@ -13,6 +18,7 @@ const main = [
   { id: 'cv', path: '/cv', name: 'CV.pdf', icon: <CvIcon />, width: 520, Body: Cv },
   { id: 'about', path: '/about', name: 'About me', icon: <AboutIcon />, width: 500, Body: About },
   { id: 'lit', path: '/lit-button', name: 'Lit Button', icon: <LightIcon />, width: 320, Body: LitButton },
+  { id: 'cat', path: '/cat', name: 'Simit the cat', icon: <CatIcon />, width: 400, Body: CatWindow },
   { id: 'trash', path: '/trash', name: 'Trash', icon: <TrashIcon />, width: 340, Body: Trash },
 ];
 

@@ -11,6 +11,7 @@ export const NotesIcon = () => <Tile color="var(--tile-2)"><path d="M13 11h20v24
 export const CvIcon = () => <Tile color="var(--tile-3)"><path d="M14 9h13l6 6v22H14z" /><path d="M27 9v6h6M18 22h11M18 27h11M18 32h7" style={{ fill: 'none' }} /></Tile>;
 export const AboutIcon = () => <Tile color="var(--tile-4)"><circle cx="23" cy="17" r="6" /><path d="M12 36q2-11 11-11t11 11z" /></Tile>;
 export const LightIcon = () => <Tile color="var(--tile-5)"><circle cx="23" cy="23" r="10" style={{ fill: '#ffe14b' }} /></Tile>;
+export const CatIcon = () => <Tile color="var(--tile-2)"><path d="M12 23V11l7 5h8l7-5v12q0 12-11 12T12 23z" /><path d="M18 24v1M28 24v1M21 29l2 1 2-1" style={{ fill: 'none' }} /></Tile>;
 export const TrashIcon = () => <Tile color="var(--tile-6)"><path d="M14 17h18l-2 19H16zM11 17h24M19 12h8v5h-8zM20 22v9M26 22v9" /></Tile>;
 
 // Shows the logo, and the initials if a game has no picture yet.
