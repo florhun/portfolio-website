@@ -11,13 +11,14 @@ a { color: inherit; }
 .desktop { position: relative; height: 100dvh; overflow: hidden; }
 .dawn { --sky-a: #8fb4e8; --sky-m: #f6cfd8; --sky-b: #ffe3b8; --sea-a: #a9c9dd; --sea-b: #5b8fb8; --hill: #c9c3dd; --far: #a7a5c9; --near: #6d6a9b; --near2: #827eae; --roof: #55507f; --glass: #ffe9b0; --glint: #fff3d6; --cloud: #fff; --lamp: 0; }
 .day { --sky-a: #3fa9e0; --sky-m: #8fd0ec; --sky-b: #def4f5; --sea-a: #3aa9cb; --sea-b: #15608c; --hill: #a5d3cf; --far: #86b3bd; --near: #cf6a4c; --near2: #e9a56f; --roof: #a03d2c; --glass: #6b2c24; --glint: #e9fbff; --cloud: #fff; --lamp: 0; }
-.sunset { --sky-a: #a995e0; --sky-m: #f2a3cf; --sky-b: #ffd0b5; --sea-a: #f0a9cb; --sea-b: #8a7ccb; --hill: #dc9fcd; --far: #b98acb; --near: #7d5ba6; --near2: #916cb8; --roof: #674990; --glass: #ffe3a3; --glint: #ffe6d6; --cloud: #ffd9e8; --lamp: .6; }
+.sunset { --sky-a: #a995e0; --sky-m: #f2a3cf; --sky-b: #ffd0b5; --sea-a: #f0a9cb; --sea-b: #8a7ccb; --hill: #dc9fcd; --far: #b98acb; --near: #7d5ba6; --near2: #916cb8; --roof: #674990; --glass: #ffe3a3; --glint: #ffe6d6; --cloud: #ffd9e8; --lamp: 1; }
 .night { --sky-a: #141a45; --sky-m: #33306b; --sky-b: #6a4a8c; --sea-a: #37357a; --sea-b: #0f1236; --hill: #3c3570; --far: #302c62; --near: #1b1946; --near2: #242155; --roof: #131136; --glass: #ffd36b; --glint: #c9c4ff; --cloud: #59549a; --lamp: 1; }
 .wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wallpaper * { transition: fill 1.6s, stop-color 1.6s, stroke 1.6s, opacity 1.6s; }
 .sky-a { stop-color: var(--sky-a); } .sky-m { stop-color: var(--sky-m); } .sky-b { stop-color: var(--sky-b); } .sea-a { stop-color: var(--sea-a); } .sea-b { stop-color: var(--sea-b); }
 .hill { fill: var(--hill); } .far { fill: var(--far); } .cable { fill: none; stroke: var(--far); stroke-width: 2.5; } .near { fill: var(--near); } .near2 { fill: var(--near2); } .roof { fill: var(--roof); } .glass { fill: var(--glass); } .shade { fill: #1a0f3a; opacity: .16; }
-.glint { fill: var(--glint); opacity: .6; } .ripple { fill: #fff; opacity: .2; } .lamps { fill: #ffe7a0; opacity: var(--lamp); }
+.glint { fill: var(--glint); opacity: .6; } .ripple { fill: #fff; opacity: .2; } .lamps { opacity: var(--lamp); } .lamps circle { animation: blink 2.4s ease-in-out infinite; }
+@keyframes blink { 0%, 45%, 100% { opacity: 1; } 72% { opacity: .15; } }
 .sun .disc { fill: #fff0b0; } .sun .glow { fill: #fff0b0; opacity: .28; } .sunset .sun .disc { fill: #ffe0b8; } .sunset .sun .glow { fill: #ffd0c0; opacity: .4; }
 .moon { fill: #fff3cf; } .moon .crater { fill: #e8d7ac; } .stars { fill: #fff; opacity: 0; } .night .stars { opacity: 1; } .dawn .stars { opacity: .15; }
 .cloud { fill: var(--cloud); opacity: .75; animation: drift 160s linear infinite; } .night .cloud { opacity: .45; }

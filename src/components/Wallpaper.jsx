@@ -25,6 +25,14 @@ function House({ h: [x, w, tall, roof, light] }) {
   );
 }
 
+// Pride colours along the bridge cable
+const PRIDE = ['#ff3b3b', '#ff9a1f', '#ffe92e', '#2fd65c', '#4a8bff', '#c45cff'];
+const LAMPS = [
+  ...[0.1, 0.4, 0.7].map((t) => [830 + 86 * t, 492 - 104 * t]),
+  ...Array.from({ length: 18 }, (_, i) => { const t = i / 17; return [916 + 204 * t, 388 + 352 * t * (1 - t)]; }),
+  ...[0.3, 0.6, 0.9].map((t) => [1120 + 80 * t, 388 + 96 * t]),
+].map((p) => p.map((n) => Number(n.toFixed(1))));
+
 const Bird = ({ x = 0, y = 0, s = 1, delay = 0, flip }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
     <g className="wing" style={{ animationDelay: `${delay}s` }}><path className="gull-wing" d="M-5 0Q-14-22-27-19q8 5 14 20z" /><path className="gull-tip" d="M-27-19q5 3 8 8l5-4q-6-5-13-4z" /></g>
@@ -72,7 +80,7 @@ function Wallpaper({ moveTo }) {
       <path className="far" d="M850 505q70-34 150-28t200-22v95H850zM902 545V384h9v161zM921 545V384h9v161zM902 392h28v8h-28zM902 440h28v7h-28zM1106 545V384h9v161zM1125 545V384h9v161zM1106 392h28v8h-28zM1106 440h28v7h-28zM830 496h370v8H830z" />
       <path className="cable" d="M830 492L916 388q102 176 204 0l80 96" />
       <path className="cable" style={{ strokeWidth: 1.2 }} d="M940 426v70M964 452v44M988 468v28M1012 475v21M1036 472v24M1060 460v36M1084 437v59" />
-      <g className="lamps">{[[916, 384], [940, 426], [964, 452], [988, 468], [1012, 474], [1036, 471], [1060, 459], [1084, 436], [1120, 384], [1160, 436], [872, 440]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.6" />)}</g>
+      <g className="lamps">{LAMPS.map(([x, y], i) => <circle key={x} cx={x} cy={y} r="3.4" fill={PRIDE[i % 6]} style={{ animationDelay: `${(i % 6) * -0.4}s` }} />)}</g>
       {/* Mosque on the hill */}
       <path className="far" d="M432 545v-88h20q6-56 70-66 64 10 70 66h20v88zM519 393v-22h6v22zM446 462q2-26 24-28 22 2 24 28zM550 462q2-26 24-28 22 2 24 28zM396 545V350l8-34 8 34v195zM632 545V350l8-34 8 34v195zM393 372h22v6h-22zM393 420h22v6h-22zM629 372h22v6h-22zM629 420h22v6h-22z" />
       <path className="glass" opacity=".7" d="M486 470q0-9 5-9t5 9v12h-10zM506 470q0-9 5-9t5 9v12h-10zM526 470q0-9 5-9t5 9v12h-10zM546 470q0-9 5-9t5 9v12h-10z" />
