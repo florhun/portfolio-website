@@ -21,8 +21,14 @@ export function About() {
   const copy = () => navigator.clipboard.writeText(profile.email).then(() => setToast('Email address copied'), () => setToast(profile.email));
   return (
     <div className="text">
-      <h3>Hi, I’m Orhun.</h3>
-      {profile.about.map((p) => <p key={p}>{p}</p>)}
+      <div className="intro">
+        {profile.photo && <figure className="photo"><img src={profile.photo} alt="Orhun Yeğenağa" /><figcaption>Orhun</figcaption></figure>}
+        <div>
+          <h3>Hi, I’m Orhun.</h3>
+          <p>{profile.about[0]}</p>
+        </div>
+      </div>
+      {profile.about.slice(1).map((p) => <p key={p}>{p}</p>)}
       <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
       <div className="links">
         <button onClick={copy}>Copy email</button>

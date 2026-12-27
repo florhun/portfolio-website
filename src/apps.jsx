@@ -11,7 +11,7 @@ const main = [
   { id: 'games', path: '/games', name: 'Games', icon: <FolderIcon />, width: 460, Body: Games },
   { id: 'notes', path: '/experience', name: 'Patch notes', icon: <NotesIcon />, width: 390, Body: Notes },
   { id: 'cv', path: '/cv', name: 'CV.pdf', icon: <CvIcon />, width: 520, Body: Cv },
-  { id: 'about', path: '/about', name: 'About me', icon: <AboutIcon />, width: 400, Body: About },
+  { id: 'about', path: '/about', name: 'About me', icon: <AboutIcon />, width: 500, Body: About },
   { id: 'lit', path: '/lit-button', name: 'Lit Button', icon: <LightIcon />, width: 320, Body: LitButton },
   { id: 'trash', path: '/trash', name: 'Trash', icon: <TrashIcon />, width: 340, Body: Trash },
 ];

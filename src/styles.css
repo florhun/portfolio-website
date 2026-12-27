@@ -1,13 +1,13 @@
 :root {
   --pixel: 'Jersey 20', 'Figtree Variable', sans-serif;
   /* Windows: text, outlines, background, title bar, close button */
-  --ink: #0c2a42; --muted: #46687e; --line: #0f3350; --on-line: #fff; --paper: #f5fbfb;
-  --bar: #7fd0e3; --bar-hover: #a8e1ed; --on-bar: #0c2a42; --idle: #d3e5ea; --red: #ff8068; --on-red: #0c2a42;
-  --hover: #cdeef4; --wait: #d9e8eb; --wait-2: #eaf4f5; --shadow: #0f335066;
+  --ink: #2b2648; --muted: #706b84; --line: #332d55; --on-line: #fff; --paper: #fffdf3;
+  --bar: #ffe16b; --bar-hover: #ffeb9a; --on-bar: #2b2648; --idle: #ede6cf; --red: #ff8f78; --on-red: #2b2648;
+  --hover: #fff2bd; --wait: #ebe8e3; --wait-2: #f7f5ed; --shadow: #332d5566;
   /* Taskbar */
-  --dock: #4b2a4f; --dock-button: #6f4573; --dock-on: #a85c94; --on-dock: #fff;
+  --dock: #413a6b; --dock-button: #615b84; --dock-on: #7d6fc0; --on-dock: #fff;
   /* Desktop icons */
-  --tile-line: #0f3350; --tile-paper: #f5fbfb; --tile-1: #ffd27a; --tile-2: #7fd0e3; --tile-3: #f5fbfb; --tile-4: #9fb8ec; --tile-5: #ff8068; --tile-6: #a8d8c2;
+  --tile-line: #332d55; --tile-paper: #fffdf3; --tile-1: #ffe16b; --tile-2: #a6e0c4; --tile-3: #fffdf3; --tile-4: #bcb4f5; --tile-5: #ff8f78; --tile-6: #b4d3ee;
   color-scheme: light;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -106,7 +106,10 @@ a { color: inherit; }
 .game dt { font-size: 14px; color: var(--muted); } .game dd { font-weight: 600; line-height: 1.35; }
 
 .notes section + section { margin-top: 16px; } .notes h3 { font-size: 19px; line-height: 1.25; font-weight: 800; } .notes small { font-size: 14px; color: var(--muted); } .notes ul { padding-left: 18px; margin-top: 4px; font-size: 15px; }
-.text > * + * { margin-top: 12px; } .text h3 { font: 400 36px/1 var(--pixel); }
+.text > * + * { margin-top: 12px; } .intro { display: flex; gap: 20px; align-items: center; } .intro > div { flex: 1; } .intro p { margin-top: 10px; }
+.photo { flex: none; width: 148px; margin: 4px 0 4px 4px; padding: 8px 8px 0; background: #fff; color: #332d55; border: 3px solid var(--line); border-radius: 6px; box-shadow: 5px 5px 0 var(--shadow); transform: rotate(-4deg); transition: transform .2s; } .photo:hover { transform: rotate(0); }
+.photo img, .photo svg { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; } .photo figcaption { font: 400 23px/36px var(--pixel); text-align: center; }
+.text h3 { font: 400 36px/1 var(--pixel); }
 .cv img { width: 100%; height: auto; display: block; margin-top: 12px; border: 3px solid var(--line); border-radius: 6px; }
 .trash > button { display: block; width: 100%; min-height: 44px; border: 0; border-bottom: 2px dashed #35122f55; background: none; text-align: left; overflow-wrap: anywhere; } .trash > button:hover { background: var(--hover); } .trash .links { margin-top: 14px; }
 .board { display: grid; grid-template-columns: repeat(3, 64px); gap: 12px; justify-content: center; margin: 12px 0; padding: 18px; border-radius: 12px; background: #35122f; touch-action: manipulation; }
@@ -127,6 +130,7 @@ a { color: inherit; }
 /* Phone: a home screen, and every window fills the screen */
 @media (max-width: 760px) {
   .sun .disc { r: 42px; } .sun .glow { r: 60px; }
+  .intro { flex-direction: column; align-items: flex-start; } .photo { width: 190px; }
   .hello { top: 26px; bottom: auto; left: 20px; } .hello h1 { font-size: 50px; }
   .icons { top: 128px; left: 12px; right: 12px; grid-template-columns: repeat(3, 1fr); gap: 14px 6px; } .icons a { width: auto; font-size: 15px; } .icons .tile { width: 68px; height: 68px; }
   .window, .window.big { inset: 0 0 56px; width: auto; height: auto; max-height: none; border: 0; border-radius: 0; box-shadow: none; } .window:not(.active) { visibility: hidden; }
