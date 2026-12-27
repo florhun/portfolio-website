@@ -3,7 +3,10 @@ import { appById, desktopApps } from '../apps.jsx';
 import { useDesktop } from '../desktop.js';
 import { profile } from '../data/profile.js';
 
-const clock = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const clock = () => {
+  const d = new Date();
+  return [d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''), d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })];
+};
 
 export default function Taskbar() {
   const { windows, top, open, home, time, nextTime } = useDesktop();
@@ -11,7 +14,7 @@ export default function Taskbar() {
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
-    const t = setInterval(() => setNow(clock()), 10000);
+    const t = setInterval(() => setNow(clock()), 5000);
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
@@ -39,9 +42,9 @@ export default function Taskbar() {
       </div>
       <button className="home" onClick={home}>Home</button>
       <button className="sky" onClick={nextTime} aria-label={`Sky: ${time}. Change it`} title="Change the sky">
-        <svg viewBox="0 0 24 24" aria-hidden="true">{time === 'night' ? <path d="M19 15A8 8 0 019 5a8 8 0 1010 10z" fill="#ffe9a8" /> : <circle cx="12" cy="12" r="6" fill={time === 'day' ? '#ffd84a' : '#ff9a5c'} />}</svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">{time === 'night' ? <path d="M19 15A8 8 0 019 5a8 8 0 1010 10z" fill="#ffe9a8" /> : <circle cx="12" cy="12" r="6" fill={{ dawn: '#ffc9a3', day: '#ffd84a', sunset: '#ff9ec4' }[time]} />}</svg>
       </button>
-      <time>{now}</time>
+      <time><span>{now[0]}</span> <b>{now[1]}</b></time>
     </footer>
   );
 }

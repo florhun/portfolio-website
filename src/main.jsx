@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/figtree';
-import '@fontsource/pixelify-sans/latin-700.css';
-import '@fontsource/pixelify-sans/latin-ext-700.css';
+import '@fontsource/jersey-20/latin-400.css';
+import '@fontsource/jersey-20/latin-ext-400.css';
 import './styles.css';
 import App from './App.jsx';
 

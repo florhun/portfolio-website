@@ -1,16 +1,12 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { appById, appByPath, desktopApps, titleFor } from './apps.jsx';
 import { Desktop } from './desktop.js';
+import { useSky } from './sky.js';
 import Wallpaper from './components/Wallpaper.jsx';
 import Window from './components/Window.jsx';
 import Taskbar from './components/Taskbar.jsx';
 
 
-const TIMES = ['day', 'sunset', 'night'];
-const timeNow = () => {
-  const h = new Date().getHours();
-  return h >= 7 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'sunset' : h >= 5 && h < 7 ? 'sunset' : 'night';
-};
 const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
 
 // The list is ordered back to front: the last window is on top.
@@ -44,7 +40,8 @@ function firstWindows() {
 
 export default function App() {
   const [windows, dispatch] = useReducer(reducer, null, firstWindows);
-  const [time, setTime] = useState(timeNow);
+  const sky = useRef(null);
+  const [time, nextTime] = useSky((hour) => sky.current?.(hour));
   const [toast, setToast] = useState('');
   const top = windows.at(-1)?.id;
   const latest = useRef(windows);
@@ -93,12 +90,12 @@ export default function App() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const value = { windows, top, open, close, home, dispatch, setToast, time, nextTime: () => setTime(TIMES[(TIMES.indexOf(time) + 1) % 3]) };
+  const value = { windows, top, open, close, home, dispatch, setToast, time, nextTime };
 
   return (
     <Desktop.Provider value={value}>
       <div className={`desktop ${time}`}>
-        <Wallpaper />
+        <Wallpaper moveTo={sky} />
         <header className="hello">
           <h1>Orhun Yeğenağa</h1>
           <p>Game Product Manager, Istanbul</p>
