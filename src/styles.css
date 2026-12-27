@@ -1,13 +1,13 @@
 :root {
   --pixel: 'Jersey 20', 'Figtree Variable', sans-serif;
   /* Windows: text, outlines, background, title bar, close button */
-  --ink: #2a1026; --muted: #6b4460; --line: #35122f; --on-line: #fff; --paper: #fff8ee;
-  --bar: #ffc64b; --bar-hover: #ffd982; --on-bar: #2a1026; --idle: #ecd9bd; --red: #ff6f59; --on-red: #2a1026;
-  --hover: #ffe2ad; --wait: #eadcc6; --wait-2: #f5ebda; --shadow: #35122f66;
+  --ink: #0c2a42; --muted: #46687e; --line: #0f3350; --on-line: #fff; --paper: #f5fbfb;
+  --bar: #7fd0e3; --bar-hover: #a8e1ed; --on-bar: #0c2a42; --idle: #d3e5ea; --red: #ff8068; --on-red: #0c2a42;
+  --hover: #cdeef4; --wait: #d9e8eb; --wait-2: #eaf4f5; --shadow: #0f335066;
   /* Taskbar */
-  --dock: #35122f; --dock-button: #5c2a50; --dock-on: #96457f;
+  --dock: #4b2a4f; --dock-button: #6f4573; --dock-on: #a85c94; --on-dock: #fff;
   /* Desktop icons */
-  --tile-line: #35122f; --tile-paper: #fff8ee; --tile-1: #ffc64b; --tile-2: #8fd3c4; --tile-3: #fff8ee; --tile-4: #c9a2f0; --tile-5: #ff6f59; --tile-6: #a9c3d6;
+  --tile-line: #0f3350; --tile-paper: #f5fbfb; --tile-1: #ffd27a; --tile-2: #7fd0e3; --tile-3: #f5fbfb; --tile-4: #9fb8ec; --tile-5: #ff8068; --tile-6: #a8d8c2;
   color-scheme: light;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -114,7 +114,7 @@ a { color: inherit; }
 .score { display: flex; align-items: center; justify-content: space-between; font-weight: 700; } .score small { display: block; font-size: 14px; font-weight: 500; }
 
 /* Taskbar */
-.taskbar { position: absolute; inset: auto 0 0; z-index: 900; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px; background: var(--dock); color: #fff; }
+.taskbar { position: absolute; inset: auto 0 0; z-index: 900; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px; background: var(--dock); color: var(--on-dock); }
 .taskbar > button, .tasks button { flex: none; height: 44px; border: 0; border-radius: 8px; background: var(--dock-button); padding: 0 14px; font-size: 14px; font-weight: 600; }
 .taskbar .start { background: var(--bar); color: var(--on-bar); font: 400 26px/1 var(--pixel); }
 .tasks { flex: 1; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .tasks [aria-pressed='true'] { background: var(--dock-on); }
