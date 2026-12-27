@@ -116,15 +116,24 @@ a { color: inherit; }
 .board button { height: 64px; border: 4px solid #1b0818; border-radius: 50%; background: #6b3a60; } .board .on { background: #ffe14b; box-shadow: 0 0 0 6px #ffe14b55; }
 .score { display: flex; align-items: center; justify-content: space-between; font-weight: 700; } .score small { display: block; font-size: 14px; font-weight: 500; }
 
-/* The shared cat */
-.cat > * + * { margin-top: 12px; } .cat-scene { position: relative; display: block; width: 100%; padding: 0; border: 3px solid var(--line); border-radius: 10px; overflow: hidden; background: none; } .cat-scene > svg:first-child { display: block; width: 100%; }
-.cat-line { font: 400 27px/1 var(--pixel); text-align: center; } .cat-note { font-size: 14px; color: var(--muted); min-height: 42px; }
-.cat-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .cat-facts div { padding: 10px 12px; border-radius: 10px; background: var(--hover); } .cat-facts dt { font-size: 14px; } .cat-facts dd { font-size: 19px; font-weight: 800; line-height: 1.2; } .cat-facts span { display: block; font-size: 14px; font-weight: 500; }
-.cat .links button { flex: 1; justify-content: center; } .links button:disabled { opacity: .45; cursor: default; background: var(--bar); } .cat-text > * + * { margin-top: 12px; }
-.cat-tail { transform-origin: 200px 184px; animation: tail 2.6s ease-in-out infinite alternate; } @keyframes tail { to { transform: rotate(9deg); } }
-.cat-head { transform-origin: 150px 120px; transition: transform .3s; } .cat-head.eating { animation: munch .4s ease-in-out infinite alternate; } @keyframes munch { from { transform: translateY(44px) scale(.96); } to { transform: translateY(52px) scale(.96); } }
-.cat-eyes { transform-origin: 150px 89px; animation: wink 5s infinite; } @keyframes wink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
-.heart { position: absolute; width: 26px; top: 42%; animation: heart 1.3s ease-out forwards; } @keyframes heart { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: translateY(-80px) scale(1.2); } }
+/* Simit, the shared cat. It walks on top of the taskbar, behind the windows until somebody reaches for it. */
+.simit { position: absolute; z-index: 5; left: 0; bottom: 52px; width: 128px; height: 83px; transform: translateX(var(--at, 0)); } .simit.up { z-index: 890; }
+.pet { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 14px; background: none; touch-action: manipulation; }
+.turn { display: block; transition: transform .25s; } .to-left .turn { transform: scaleX(-1); } .turn > svg { display: block; width: 100%; overflow: visible; }
+.belly { transition: rx .6s, ry .6s, cy .6s; }
+.tail { transform-origin: 40px 70px; animation: wag 1.8s ease-in-out infinite alternate; } .nap .tail { animation: none; } @keyframes wag { from { transform: rotate(-3deg); } to { transform: rotate(8deg); } }
+.walk .leg { animation: stride .5s ease-in-out infinite alternate; } .walk .leg-2, .walk .leg-3 { animation-direction: alternate-reverse; } @keyframes stride { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
+.walk .turn > svg { animation: bounce .25s ease-in-out infinite alternate; } @keyframes bounce { to { transform: translateY(-2px); } }
+.head { transform-origin: 104px 50px; } .eat .head { animation: munch .34s ease-in-out infinite alternate; } @keyframes munch { from { transform: translate(8px, 22px) rotate(10deg); } to { transform: translate(8px, 29px) rotate(14deg); } }
+.blink { transform-origin: 126px 43px; animation: wink 5s infinite; } @keyframes wink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+.nap .belly { transform-origin: 76px 104px; animation: breathe 2.6s ease-in-out infinite alternate; } @keyframes breathe { to { transform: scaleY(1.05); } }
+.zzz { position: absolute; right: 2px; top: -12px; font: 400 24px/1 var(--pixel); color: #fff; text-shadow: 0 2px 0 #35122f8c; } .zzz i { display: inline-block; font-style: normal; animation: snore 2.4s ease-in-out infinite; } .zzz i:nth-child(2) { animation-delay: .4s; font-size: 28px; } .zzz i:nth-child(3) { animation-delay: .8s; font-size: 32px; } @keyframes snore { 0%, 100% { opacity: .15; transform: translateY(5px); } 50% { opacity: 1; transform: translateY(-3px); } }
+.dish { position: absolute; width: 46px; bottom: 0; right: -22px; animation: serve .3s ease-out; } .to-left .dish { right: auto; left: -22px; } @keyframes serve { from { transform: translateY(-46px); opacity: 0; } }
+.meal { transform-origin: 30px 16px; animation: eaten 3.2s linear forwards; } @keyframes eaten { 0%, 12% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+.heart { position: absolute; width: 22px; top: -4px; pointer-events: none; animation: heart 1.3s ease-out forwards; } @keyframes heart { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: translateY(-60px) scale(1.2); } }
+.bowl-menu { position: absolute; bottom: 100%; left: 50%; width: min(256px, calc(100vw - 16px)); margin-left: calc(min(256px, 100vw - 16px) / -2 + var(--nudge, 0px)); padding: 12px; border: 3px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--shadow); font-size: 14px; line-height: 1.4; } .bowl-menu::after { content: ''; position: absolute; inset: 100% 0 auto; height: 14px; }
+.bowl-menu strong { display: block; font: 400 22px/1.05 var(--pixel); } .bowl-menu p { margin-top: 9px; } .foods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+.foods button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 58px; padding: 6px 2px; border: 3px solid var(--line); border-radius: 9px; background: var(--bar); color: var(--on-bar); font-size: 14px; font-weight: 700; } .foods button:not([aria-disabled='true']):hover { background: var(--bar-hover); } .foods button[aria-disabled='true'] { opacity: .45; cursor: default; } .foods svg { width: 40px; }
 
 /* Taskbar */
 .taskbar { position: absolute; inset: auto 0 0; z-index: 900; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px; background: var(--dock); color: var(--on-dock); }
@@ -137,7 +146,7 @@ a { color: inherit; }
  .taskbar time { flex: none; font-size: 14px; white-space: nowrap; } .taskbar time b { font-size: 16px; margin-left: 4px; }
 .toast { position: absolute; z-index: 950; left: 50%; bottom: 72px; transform: translate(-50%, 20px); max-width: 90vw; padding: 10px 18px; border: 3px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font-weight: 600; opacity: 0; pointer-events: none; transition: .2s; } .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-@media (max-height: 860px) and (min-width: 761px) { .icons { grid-template-rows: repeat(4, auto); grid-auto-flow: column; } }
+@media (max-height: 700px) and (min-width: 761px) { .icons { grid-template-rows: repeat(4, auto); grid-auto-flow: column; } }
 
 /* Phone: a home screen, and every window fills the screen */
 @media (max-width: 760px) {
@@ -151,4 +160,4 @@ a { color: inherit; }
   .folder { grid-template-columns: repeat(3, 1fr); } .game-icon { width: 72px; height: 72px; }
   .game header { flex-wrap: wrap; } .game .big-number { text-align: left; width: 100%; flex: auto; } .strip img { height: 380px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .ferry { transform: translateX(560px); } .flock { transform: translate(420px, 0); } .cloud { transform: translateX(300px); } }
+@media (prefers-reduced-motion: reduce) { .eat .head { transform: translate(8px, 25px) rotate(12deg); } *, *::before, *::after { animation: none !important; transition: none !important; } .ferry { transform: translateX(560px); } .flock { transform: translate(420px, 0); } .cloud { transform: translateX(300px); } }

@@ -4,6 +4,7 @@ import { Desktop } from './desktop.js';
 import { useSky } from './sky.js';
 import Wallpaper from './components/Wallpaper.jsx';
 import Window from './components/Window.jsx';
+import Cat from './components/Cat.jsx';
 import Taskbar from './components/Taskbar.jsx';
 
 
@@ -114,6 +115,7 @@ export default function App() {
             <Window key={w.id} win={w} z={10 + windows.indexOf(w)} active={w.id === top} />
           ))}
         </main>
+        <Cat />
         <Taskbar />
         <div className={`toast ${toast ? 'on' : ''}`} role="status">{toast}</div>
       </div>

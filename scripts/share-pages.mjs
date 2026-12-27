@@ -14,7 +14,6 @@ const pages = [
   { url: '/games', title: `Games, ${profile.name}`, text: profile.short, html: gameList },
   { url: '/experience', title: `Experience, ${profile.name}`, text: 'Product management and game design at Go Games, Teek Games and MakeMake, as patch notes.', html: experience.map((e) => `<h2>${esc(e.role)}, ${esc(e.company)}</h2><p>${esc(e.dates)}</p><ul>${e.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`).join('') },
   { url: '/about', title: `About ${profile.name}`, text: profile.about[0], html: profile.about.map((p) => `<p>${esc(p)}</p>`).join('') },
-  { url: '/cat', title: `Simit the cat, ${profile.name}`, text: 'One cat on an Istanbul quay, fed by everyone who visits. Has anybody fed it today?', html: '' },
   { url: '/cv', title: `CV, ${profile.name}`, text: profile.short, html: `<a href="${profile.cv}">Download the CV</a>` },
   ...contentData.map((g) => ({ url: `/games/${g.slug}`, title: `${g.title}, ${profile.name}`, text: `${g.summary}. My part: ${g.mine}`, image: fs.existsSync(`public/share/${g.slug}.jpg`) ? `${profile.site}/share/${g.slug}.jpg` : undefined, html: g.text.map((p) => `<p>${esc(p)}</p>`).join('') })),
 ];

@@ -1,112 +1,183 @@
 import { useEffect, useRef, useState } from 'react';
-import { WAIT, lastMine, visitCat } from '../cat.js';
+import { EATING, bellyAt, visitCat } from '../cat.js';
 
-const FOODS = { fish: ['Fish', '#7fb2d6'], chicken: ['Chicken', '#e8b27a'], kibble: ['Kibble', '#a5673f'] };
+const FOODS = { fish: ['Fish', '#7fb2d6'], chicken: ['Chicken', '#e0a566'], kibble: ['Kibble', '#a5673f'] };
 const HOUR = 3600000;
+const SIZE = 128;
 
+const plural = (n, one, many) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 function ago(ms) {
   const m = Math.floor(ms / 60000);
   if (m < 1) return 'just now';
-  if (m < 60) return `${m} minute${m > 1 ? 's' : ''} ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h} hour${h > 1 ? 's' : ''} ago`;
-  const d = Math.floor(h / 24);
-  return `${d} day${d > 1 ? 's' : ''} ago`;
+  if (m < 60) return `${plural(m, 'minute', 'minutes')} ago`;
+  if (m < 1440) return `${plural(Math.floor(m / 60), 'hour', 'hours')} ago`;
+  return `${plural(Math.floor(m / 1440), 'day', 'days')} ago`;
 }
-const count = (n, one, many) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
-const moodOf = (since) => (since < HOUR ? 'happy' : since < 12 * HOUR ? 'fine' : since < 36 * HOUR ? 'hungry' : 'grumpy');
-const LINES = { happy: 'Purring. Life is good.', fine: 'Watching the ferries.', hungry: 'Is that a fish in your pocket?', grumpy: 'We are not speaking.', new: 'Nobody has fed me yet. Rude.' };
 
-function Drawing({ mood, eating, food }) {
-  const eyes = eating || mood === 'happy' ? 'M118 92q8-9 16 0M166 92q8-9 16 0' : null;
+const FoodIcon = ({ food }) => (
+  <svg viewBox="0 0 40 28" aria-hidden="true">
+    {food === 'fish' && <><path fill="#7fb2d6" d="M4 14Q14 3 27 12l8-7v18l-8-7Q14 25 4 14z" /><circle cx="11" cy="12.5" r="1.8" fill="#332d55" /></>}
+    {food === 'chicken' && <><path stroke="#fff4e2" strokeWidth="5" strokeLinecap="round" d="M23 17l10 6" /><circle cx="35" cy="22" r="3" fill="#fff4e2" /><path fill="#c97f3d" d="M4 12Q6 2 17 4t10 12q-6 9-15 7T4 12z" /></>}
+    {food === 'kibble' && <path fill="#a5673f" d="M8 9a5 5 0 1010 0 5 5 0 10-10 0zM21 7a5 5 0 1010 0 5 5 0 10-10 0zM14 19a5 5 0 1010 0 5 5 0 10-10 0zM27 18a4 4 0 108 0 4 4 0 10-8 0zM4 20a4 4 0 108 0 4 4 0 10-8 0z" />}
+  </svg>
+);
+
+// Side view, facing right. The body grows with every meal.
+function Drawing({ belly, pose, cross }) {
+  const down = pose === 'nap';
+  const wide = 38 + belly * (down ? 3.6 : 2.8);
+  const tall = 19 + belly * 3.3;
+  const y = down ? 104 - tall : 82 + belly * 2 - tall;
+  const top = y + 4;
+  const leg = (x, dark, n) => <path key={n} className={`leg leg-${n}`} style={{ transformOrigin: `${x}px ${top}px` }} d={`M${x} ${top}V99`} stroke={dark ? '#d9813a' : '#f29a44'} strokeWidth="11" strokeLinecap="round" />;
   return (
-    <svg viewBox="0 0 300 230" aria-hidden="true">
-      <path style={{ fill: 'var(--sky-b)' }} d="M0 0h300v230H0z" /><path style={{ fill: 'var(--hill)' }} d="M0 98q60-34 130-16t170-14v60H0z" /><path style={{ fill: 'var(--sea-a)' }} d="M0 120h300v60H0z" />
-      <path fill="#fff" opacity=".35" d="M20 140h50v3H20zM226 134h46v3h-46zM40 158h30v3H40z" />
-      <path fill="#a8744d" d="M0 170h300v60H0z" /><path fill="#8d5d3b" d="M0 170h300v5H0zM0 198h300v3H0zM74 175h3v23h-3zM214 175h3v23h-3zM140 201h3v29h-3zM262 201h3v29h-3z" />
-      <path className="cat-tail" d="M196 184q52 4 46-38-3-17-14-12" fill="none" stroke="#e58a35" strokeWidth="15" strokeLinecap="round" />
-      <path fill="#f29a44" d="M98 196q-6-70 52-72 58 2 52 72-52 9-104 0z" /><path fill="#fff4e2" d="M126 196q-3-44 24-46 27 2 24 46-24 4-48 0z" /><path stroke="#d9772a" strokeWidth="6" strokeLinecap="round" d="M106 158l12 3M103 173l13 2M194 158l-12 3M197 173l-13 2" />
-      <path fill="#fff4e2" d="M112 190q14-8 28 0 3 11-14 11t-14-11zM160 190q14-8 28 0 3 11-14 11t-14-11z" />
-      <g className={eating ? 'cat-head eating' : 'cat-head'}>
-        <path fill="#f29a44" d="M98 72l2-42 30 20h40l30-20 2 42q8 56-52 56T98 72z" /><path fill="#f7bfa0" d="M106 58l1-16 13 10zM194 58l-1-16-13 10z" />
-        <path stroke="#d9772a" strokeWidth="6" strokeLinecap="round" d="M150 52v14M137 54l2 10M163 54l-2 10M102 88l12 2M102 101l12-1M198 88l-12 2M198 101l-12-1" />
-        <ellipse cx="150" cy="110" rx="24" ry="16" fill="#fff4e2" /><path fill="#d9646a" d="M144 100h12l-6 7z" />
-        {eyes ? <path d={eyes} fill="none" stroke="#332d55" strokeWidth="4" strokeLinecap="round" /> : (
-          <g className="cat-eyes"><ellipse cx="126" cy="89" rx="8" ry={mood === 'grumpy' ? 5 : 9} fill="#332d55" /><ellipse cx="174" cy="89" rx="8" ry={mood === 'grumpy' ? 5 : 9} fill="#332d55" /><circle cx="129" cy="86" r="2.6" fill="#fff" /><circle cx="177" cy="86" r="2.6" fill="#fff" /></g>
-        )}
-        {mood === 'grumpy' && !eating && <path d="M114 76l20 7M186 76l-20 7" stroke="#332d55" strokeWidth="4" strokeLinecap="round" />}
-        <path d={mood === 'grumpy' && !eating ? 'M142 118q8-7 16 0' : mood === 'hungry' && !eating ? 'M145 112q5 12 10 0z' : 'M150 107v3q-6 8-12 2M150 110q6 8 12 2'} fill={mood === 'hungry' && !eating ? '#9c3a46' : 'none'} stroke="#332d55" strokeWidth="2.6" strokeLinecap="round" />
-        <path stroke="#fff" strokeWidth="2" strokeLinecap="round" d="M120 108l-26-4M120 113l-25 5M180 108l26-4M180 113l25 5" />
+    <svg viewBox="0 0 170 110" aria-hidden="true">
+      <ellipse cx="82" cy="105" rx={wide + 22} ry="4" fill="#1a0f3a" opacity=".25" />
+      <path className="tail" d={down ? 'M46 98Q14 104 14 90' : `M${74 - wide} ${y}Q18 ${y - 8} 20 26q1-10 9-8`} fill="none" stroke="#e58a35" strokeWidth="10" strokeLinecap="round" />
+      {!down && [leg(54, true, 1), leg(98, true, 2)]}
+      <ellipse className="belly" cx="76" cy={y} rx={wide} ry={tall} fill="#f29a44" />
+      <ellipse className="belly" cx="78" cy={y + tall * 0.52} rx={wide * 0.68} ry={tall * 0.42} fill="#fff4e2" />
+      <path stroke="#d9772a" strokeWidth="5" strokeLinecap="round" d={`M62 ${y - tall + 4}l-2 9M76 ${y - tall + 3}v10M90 ${y - tall + 4}l2 9`} />
+      {!down && [leg(62, false, 3), leg(106, false, 4)]}
+      {down && <path fill="#fff4e2" d="M104 104q-2-10 10-10t12 10z" />}
+      <g transform={down ? 'translate(4 40)' : 'translate(0 0)'}>
+        <g className="head">
+          <path fill="#f29a44" d="M100 34l2-25 16 11h12l16-11 2 25q5 34-24 34T100 34z" /><path fill="#f7bfa0" d="M105 24l1-8 7 6zM143 24l-1-8-7 6z" />
+          <path stroke="#d9772a" strokeWidth="4" strokeLinecap="round" d="M124 22v8M116 23l1 6M132 23l-1 6" />
+          <ellipse cx="127" cy="55" rx="14" ry="9" fill="#fff4e2" /><path fill="#d9646a" d="M123 49h8l-4 5z" />
+          {pose === 'nap' || pose === 'eat' || pose === 'purr' ? <path d={pose === 'nap' ? 'M108 43q5 4 10 0M134 43q5 4 10 0' : 'M108 45q5-6 10 0M134 45q5-6 10 0'} fill="none" stroke="#332d55" strokeWidth="3" strokeLinecap="round" />
+            : <g className="blink"><ellipse cx="113" cy="43" rx="4.5" ry="5.5" fill="#332d55" /><ellipse cx="139" cy="43" rx="4.5" ry="5.5" fill="#332d55" /><circle cx="115" cy="41" r="1.6" fill="#fff" /><circle cx="141" cy="41" r="1.6" fill="#fff" /></g>}
+          {cross && pose !== 'nap' && pose !== 'eat' && <path d="M106 35l11 4M146 35l-11 4" stroke="#332d55" strokeWidth="3" strokeLinecap="round" />}
+          <path d="M127 54q-4 5-8 1M127 54q4 5 8 1" fill="none" stroke="#332d55" strokeWidth="2" strokeLinecap="round" />
+        </g>
       </g>
-      {food && <path fill={FOODS[food][1]} d="M120 206q30-20 60 0z" />}
-      <path fill="#4f8fe0" d="M112 205h76l-9 20h-58z" /><path fill="#3a74bf" d="M112 205h76l-2 5h-72z" />
     </svg>
   );
 }
 
 export default function Cat() {
   const [state, setState] = useState(null);
-  const [failed, setFailed] = useState(false);
-  const [tries, setTries] = useState(0);
+  const [status, setStatus] = useState('waiting');
   const [now, setNow] = useState(Date.now);
-  const [eating, setEating] = useState(false);
+  const [eating, setEating] = useState(null);
+  const [menu, setMenu] = useState(false);
+  const [walking, setWalking] = useState(false);
+  const [left, setLeft] = useState(false);
   const [hearts, setHearts] = useState([]);
+  const box = useRef(null);
   const cat = useRef(null);
   const seen = useRef(null);
+  const still = useRef(false);
 
+  const pop = () => setHearts((h) => [...h.slice(-7), { id: Math.random(), x: 40 + Math.random() * 40 }]);
+
+  // The shared bowl is contacted a moment after the page is ready, so it never slows the first view down.
+  const call = () => {
+    if (cat.current || status === 'calling') return;
+    setStatus('calling');
+    visitCat({ onChange: (s) => { setNow(Date.now()); setState(s); setStatus(s.online ? 'here' : 'away'); }, onPet: pop })
+      .then((c) => { cat.current = c; }, () => setStatus('away'));
+  };
   useEffect(() => {
-    let gone = false;
-    setFailed(false);
-    visitCat({
-      onChange: (s) => { if (!gone) { setNow(Date.now()); setState(s); } },
-      onPet: () => setHearts((h) => [...h.slice(-7), { id: Math.random(), x: 28 + Math.random() * 44 }]),
-    }).then((c) => { if (gone) c.leave(); else cat.current = c; }, () => { if (!gone) setFailed(true); });
-    return () => { gone = true; cat.current?.leave(); cat.current = null; };
-  }, [tries]);
+    const t = setTimeout(call, 2500);
+    return () => { clearTimeout(t); cat.current?.leave(); cat.current = null; };
+  }, []);
 
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 15000); return () => clearInterval(t); }, []);
-
-  // Everyone watching sees the cat eat, whoever fed it.
+  // Everyone sees the cat eat, whoever fed it.
   useEffect(() => {
     if (!state) return undefined;
     const before = seen.current;
     seen.current = state.meals;
     if (before === null || state.meals <= before) return undefined;
-    setEating(true);
+    setEating({ food: FOODS[state.lastFood] ? state.lastFood : 'fish', key: state.meals });
     return undefined;
   }, [state]);
   useEffect(() => {
     if (!eating) return undefined;
-    const t = setTimeout(() => setEating(false), 3200);
+    const t = setTimeout(() => { setEating(null); setNow(Date.now()); }, EATING);
     return () => clearTimeout(t);
   }, [eating]);
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 5000); return () => clearInterval(t); }, []);
 
-  if (failed || (state && !state.online)) {
-    return <div className="cat-text"><p>Simit is out for a walk. The shared bowl could not be reached.</p><div className="links"><button onClick={() => { setState(null); setTries(tries + 1); }}>Try again</button></div></div>;
-  }
+  const since = state?.lastAt ? Math.max(0, now - state.lastAt) : 0;
+  const belly = state ? bellyAt(state, now) : 0;
+  const nap = !eating && belly > 5 ? Math.max(0, state.napUntil - now) : 0;
+  const ready = status === 'here' && !eating && nap === 0;
+  still.current = menu || !!eating || nap > 0;
 
-  const since = state?.lastAt ? Math.max(0, now - state.lastAt) : Infinity;
-  const mood = state?.lastAt ? moodOf(since) : 'hungry';
-  const food = FOODS[state?.lastFood] ? state.lastFood : null;
-  const left = WAIT - (now - lastMine());
-  const full = left > 0;
-  const feed = (f) => { cat.current?.feed(f); setNow(Date.now()); };
+  // Strolls along the taskbar, rests, and picks a new spot.
+  useEffect(() => {
+    const el = box.current;
+    const room = () => Math.max(0, window.innerWidth - SIZE - 8);
+    let x = Math.min(room(), window.innerWidth > 760 ? window.innerWidth * 0.3 : window.innerWidth * 0.35);
+    let target = x;
+    let rest = 1500;
+    let last = 0;
+    let raf = 0;
+    const put = () => {
+      el.style.setProperty('--at', `${x}px`);
+      const half = Math.min(128, window.innerWidth / 2 - 8);
+      const middle = x + SIZE / 2;
+      el.style.setProperty('--nudge', `${Math.max(half + 8, Math.min(window.innerWidth - half - 8, middle)) - middle}px`);
+    };
+    put();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const step = (t) => {
+      const dt = Math.min(60, t - (last || t));
+      last = t;
+      if (still.current) { setWalking(false); target = x; rest = 1800; }
+      else if (Math.abs(target - x) > 2) { x += Math.sign(target - x) * dt * 0.045; setWalking(true); put(); }
+      else if (rest > 0) { rest -= dt; setWalking(false); }
+      else { target = Math.random() * room(); rest = 2000 + Math.random() * 5000; setLeft(target < x); }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    const resize = () => { x = Math.min(x, room()); target = x; put(); };
+    window.addEventListener('resize', resize);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); };
+  }, []);
+
+  useEffect(() => {
+    if (!menu) return undefined;
+    const off = (e) => { if (!box.current?.contains(e.target)) setMenu(false); };
+    window.addEventListener('pointerdown', off);
+    return () => window.removeEventListener('pointerdown', off);
+  }, [menu]);
+
+  const pose = nap ? 'nap' : eating ? 'eat' : hearts.length ? 'purr' : walking ? 'walk' : 'stand';
+  const show = () => { setMenu(true); if (status === 'away') call(); };
+  const pet = () => { if (cat.current) cat.current.pet(); else pop(); };
+  const line = status === 'away' ? 'The shared bowl is out of reach.' : !state ? 'Calling the cat…' : nap ? `Too full. Napping for ${nap > 60000 ? `${Math.ceil(nap / 60000)} min` : `${Math.max(1, Math.ceil(nap / 1000))} s`}.` : eating ? 'Om nom nom.' : belly > 3 ? 'Getting rather round.' : !state.lastAt ? 'Nobody has fed me yet. Rude.' : since > 36 * HOUR ? 'We are not speaking. Unless…' : since > 6 * HOUR ? 'I could eat.' : 'What is on the menu?';
 
   return (
-    <div className="cat">
-      <button className="cat-scene" aria-label="Pet the cat" disabled={!state} onClick={() => cat.current?.pet()}>
-        <Drawing mood={mood} eating={eating} food={eating || since < 12 * HOUR ? food : null} />
-        {hearts.map((h) => <svg key={h.id} className="heart" style={{ left: `${h.x}%` }} viewBox="0 0 24 22" onAnimationEnd={() => setHearts((all) => all.filter((x) => x.id !== h.id))}><path fill="#ef5a7a" d="M12 21Q-3 10 2 4t10 1q5-7 10-1t-10 17z" /></svg>)}
+    <div
+      ref={box}
+      className={`simit ${pose} ${left ? 'to-left' : ''} ${menu || eating ? 'up' : ''}`}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') show(); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setMenu(false); }}
+      onFocus={(e) => { if (e.target.matches(':focus-visible')) show(); }}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false); }}
+      onKeyDown={(e) => { if (e.key === 'Escape' && menu) { e.stopPropagation(); setMenu(false); } }}
+    >
+      {menu && (
+        <div className="bowl-menu" role="group" aria-label="Feed Simit">
+          <strong>{line}</strong>
+          <div className="foods">
+            {Object.entries(FOODS).map(([id, [name]]) => <button key={id} aria-disabled={!ready} onClick={() => { if (ready) cat.current.feed(id); }}><FoodIcon food={id} />{name}</button>)}
+          </div>
+          {state && status === 'here' && <p>{state.lastAt ? <>Last fed <b>{ago(since)}</b><br />Fed by <b>{plural(state.people, 'person', 'people')}</b>, {plural(state.meals, 'meal', 'meals')}</> : 'You could be the first.'}</p>}
+        </div>
+      )}
+      <button className="pet" aria-label="Simit the cat. Pet or feed" onPointerDown={(e) => { if (e.pointerType !== 'mouse') show(); }} onClick={pet}>
+        <span className="turn"><Drawing belly={belly} pose={pose} cross={!!state?.lastAt && since > 36 * HOUR} /></span>
+        {nap > 0 && <span className="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>}
       </button>
-      <p className="cat-line">{!state ? 'Calling the cat…' : eating ? 'Om nom nom.' : LINES[state.lastAt ? mood : 'new']}</p>
-      <dl className="cat-facts" aria-live="polite">
-        <div><dt>Last fed</dt><dd>{state?.lastAt ? ago(since) : '…'}{state?.lastAt && food ? <span>{FOODS[food][0].toLowerCase()}</span> : null}</dd></div>
-        <div><dt>Fed so far by</dt><dd>{state ? count(state.people, 'person', 'people') : '…'}<span>{state ? count(state.meals, 'meal', 'meals') : ''}</span></dd></div>
-      </dl>
-      <div className="links">
-        {Object.entries(FOODS).map(([id, [name]]) => <button key={id} disabled={!state || full} onClick={() => feed(id)}>{name}</button>)}
-      </div>
-      <p className="cat-note">{full && state ? `Thank you! You can feed Simit again in ${Math.ceil(left / 60000)} min. Petting is always free.` : 'Everyone who visits shares this one cat. Click the cat to pet it.'}{state?.here > 1 ? ` ${state.here} people are here now.` : ''}</p>
+      {eating && (
+        <svg key={eating.key} className="dish" viewBox="0 0 60 34" aria-hidden="true">
+          <path className="meal" fill={FOODS[eating.food][1]} d="M10 16Q30-4 50 16z" /><path fill="#4f8fe0" d="M3 14h54l-7 19H10z" /><path fill="#3a74bf" d="M3 14h54l-2 5H5z" />
+        </svg>
+      )}
+      {hearts.map((h) => <svg key={h.id} className="heart" style={{ left: `${h.x}%` }} viewBox="0 0 24 22" aria-hidden="true" onAnimationEnd={() => setHearts((all) => all.filter((q) => q.id !== h.id))}><path fill="#ef5a7a" d="M12 21Q-3 10 2 4t10 1q5-7 10-1t-10 17z" /></svg>)}
     </div>
   );
 }
