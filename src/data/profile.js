@@ -7,7 +7,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/orhunygng/',
   github: 'https://github.com/florhun',
   cv: '/CV_OrhunYegenaga.pdf',
-  photo: '', // for example '/photo.webp', from the public folder
+  photo: '/photo.webp',
   short: 'Game Product Manager in Istanbul. Mega Harvester (10M+), Beads Out (5M+) and Carpet Cleaning (1M+).',
   about: [
     'I am a product manager who started out as a game designer. I take games from concept and prototype to market launch, working between the design team, the data and the publisher.',
